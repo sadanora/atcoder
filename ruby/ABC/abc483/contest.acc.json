@@ -31,7 +31,12 @@
       "id": "abc483_c",
       "label": "C",
       "title": "Second Choice Election",
-      "url": "https://atcoder.jp/contests/abc483/tasks/abc483_c"
+      "url": "https://atcoder.jp/contests/abc483/tasks/abc483_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.rb"
+      }
     },
     {
       "id": "abc483_d",
