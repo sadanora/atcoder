@@ -1,21 +1,17 @@
 n = gets.to_i
 arr = gets.split.map(&:to_i).chunk_while { |a, b| a == b }.to_a
-ans = []
-ans << (1..(arr[0].size)).reverse_each.to_a
-if n >= 3
-  arr[1..(arr.size-2)].each do |x|
-    size = x.size
-    if size.odd?
-      m = size / 2 + 1
-      l = (1..m).to_a
-      r = (1...m).reverse_each.to_a
-    else
-      m = size / 2
-      l = (1..m).to_a
-      r = (1..m).reverse_each.to_a
-    end
-    ans << [l, r]
+ans = arr.each_with_index.flat_map do |group, i|
+  s = group.size
+
+  if i == 0
+    (1..s).reverse_each.to_a
+  elsif i == arr.size - 1
+    (1..s).to_a
+  else
+    # i + 1 : 1 2 3 4 5
+    # s - i : 5 4 3 2 1
+    # min   : 1 2 3 2 1
+    (1..s).map { [it, s - it + 1].min }
   end
 end
-ans << (1..(arr[-1].size)).to_a
-puts ans.flatten.join(' ')
+puts ans.join(' ')

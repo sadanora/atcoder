@@ -42,7 +42,12 @@
       "id": "abc485_d",
       "label": "D",
       "title": "ABC|ABC|ABC",
-      "url": "https://atcoder.jp/contests/abc485/tasks/abc485_d"
+      "url": "https://atcoder.jp/contests/abc485/tasks/abc485_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.rb"
+      }
     },
     {
       "id": "abc485_e",
